@@ -1,0 +1,127 @@
+/* Cinematic portfolio layer — preserves the existing HTML and Tailwind layout */
+:root {
+  --cine-blue: #67d7ff;
+  --cine-violet: #9b8cff;
+  --cine-line: rgba(125, 190, 255, .16);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+
+.dark-mode {
+  background:
+    radial-gradient(ellipse at 14% 12%, rgba(25,93,155,.16), transparent 36rem),
+    radial-gradient(ellipse at 86% 42%, rgba(91,65,168,.12), transparent 40rem),
+    #070b14;
+}
+.dark-mode #navbar {
+  background: rgba(5,10,20,.78) !important;
+  border-bottom-color: rgba(103,215,255,.16) !important;
+  box-shadow: 0 10px 35px rgba(0,0,0,.16);
+}
+.dark-mode #navbar.nav-scrolled { background: rgba(5,10,20,.95) !important; }
+.light-mode #navbar { background: rgba(255,255,255,.88) !important; border-bottom-color: rgba(15,23,42,.10) !important; }
+#home {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 42%, rgba(26,99,163,.18), transparent 42%),
+              linear-gradient(180deg, rgba(5,10,20,.18), transparent 68%, #070b14);
+}
+.light-mode #home {
+  background: radial-gradient(ellipse at 50% 42%, rgba(65,150,205,.10), transparent 44%),
+              linear-gradient(180deg, rgba(255,255,255,.10), transparent 70%, #f9fafb);
+}
+.light-mode #home .glass, .light-mode #navbar .glass {
+  background: rgba(255,255,255,.82);
+  border-color: rgba(15,23,42,.12);
+}
+#home::before, #home::after {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  border-radius: 50%; filter: blur(70px);
+}
+#home::before { width:26rem; height:26rem; left:-12rem; top:14%; background:rgba(34,153,220,.15); }
+#home::after { width:30rem; height:30rem; right:-15rem; bottom:2%; background:rgba(126,92,220,.14); }
+#network-canvas {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+#network-canvas { z-index:1; opacity:.68; }
+#home > .relative { z-index:3; }
+#home h1 {
+  letter-spacing:-.075em; line-height:.98;
+  text-shadow:0 8px 45px rgba(54,166,255,.15);
+}
+#home h1.float-animation { animation:cine-rise .95s cubic-bezier(.2,.75,.25,1) both; }
+#home .glass, #navbar .glass {
+  background:rgba(13,25,43,.62);
+  border-color:rgba(117,203,255,.2);
+  box-shadow:inset 0 1px rgba(255,255,255,.035), 0 12px 36px rgba(0,0,0,.14);
+}
+.dark-mode .animated-gradient {
+  background:linear-gradient(110deg,#087da9,#315fc7 48%,#7354bd);
+  background-size:180% 180%;
+  box-shadow:0 8px 28px rgba(38,123,204,.2);
+}
+.dark-mode .tag {
+  border-color:rgba(103,215,255,.2);
+  background:rgba(57,143,190,.075);
+  color:#c7d9ed;
+}
+section:not(#home) { position:relative; }
+section:not(#home)::before {
+  content:""; position:absolute; top:0; left:50%; transform:translateX(-50%);
+  width:min(78%,900px); height:1px;
+  background:linear-gradient(90deg,transparent,rgba(103,215,255,.15),transparent);
+}
+.dark-mode section.bg-slate-950\/20 { background:rgba(8,14,26,.38) !important; }
+.section-title { letter-spacing:-.055em; text-wrap:balance; }
+.dark-mode .glass {
+  background:rgba(13,22,39,.72);
+  border:1px solid var(--cine-line);
+  box-shadow:0 16px 48px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035);
+  backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+}
+.light-mode .glass {
+  background:rgba(255,255,255,.78);
+  border-color:rgba(15,23,42,.10);
+  box-shadow:0 12px 35px rgba(15,23,42,.06);
+}
+article.glass, #about .glass, #skills .glass, #education .glass {
+  transition:transform .32s cubic-bezier(.2,.7,.2,1), border-color .32s ease, box-shadow .32s ease;
+  transform-style:preserve-3d;
+}
+.dark-mode article.glass:hover, .dark-mode #about .glass:hover,
+.dark-mode #skills .glass:hover, .dark-mode #education .glass:hover {
+  border-color:rgba(103,215,255,.34);
+  box-shadow:0 22px 55px rgba(0,0,0,.26), 0 0 28px rgba(50,151,220,.07);
+}
+.hover-scale { transition:transform .28s cubic-bezier(.2,.7,.2,1), box-shadow .28s ease; }
+.hover-scale:hover { transform:translateY(-3px); }
+a:focus-visible, button:focus-visible { outline:2px solid var(--cine-blue); outline-offset:4px; }
+.cine-reveal { opacity:0; transform:translate3d(0,22px,0); transition:opacity .72s ease, transform .72s cubic-bezier(.2,.7,.2,1); }
+.cine-reveal.is-visible { opacity:1; transform:translate3d(0,0,0); }
+.cine-progress {
+  position:fixed; z-index:100; top:0; left:0; height:2px; width:0;
+  background:linear-gradient(90deg,#5bd8ff,#8f82ff);
+  box-shadow:0 0 12px rgba(91,216,255,.6); pointer-events:none;
+}
+@keyframes cine-rise {
+  from { opacity:0; transform:translate3d(0,24px,0) scale(.985); filter:blur(5px); }
+  to { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+@media (max-width:767px) {
+  #home h1 { font-size:clamp(2.8rem,13vw,5rem); }
+  #network-canvas { opacity:.34; }
+  .cine-reveal { transform:translate3d(0,14px,0); }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .cine-reveal { opacity:1; transform:none; }
+}
+
+/* Depth: a soft light that follows the pointer across cards, and a hero that sits in front of the network */
+article.glass, #about .glass, #skills .glass, #education .glass { position:relative; }
+article.glass::after, #about .glass::after, #skills .glass::after, #education .glass::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0;
+  background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%), rgba(120,200,255,.10), transparent 60%);
+  transition:opacity .3s ease;
+}
+.dark-mode article.glass:hover::after, .dark-mode #about .glass:hover::after,
+.dark-mode #skills .glass:hover::after, .dark-mode #education .glass:hover::after { opacity:1; }
+#home > .relative { transition:transform .6s cubic-bezier(.2,.7,.2,1); }
